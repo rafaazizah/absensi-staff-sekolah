@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --brand-navy: #0b2a6b;
+  --brand-navy-light: #16408f;
+  --brand-green: #4f9a1a;
+  --brand-green-bright: #7cb518;
+  --surface-bg: #f1f5f9;
+  --surface-card: #ffffff;
+  --surface-border: #dce4f0;
+  --text-primary: #0f1d3d;
+  --text-muted: #58698a;
+}
+
+.dark {
+  --surface-bg: #081022;
+  --surface-card: #101b36;
+  --surface-border: #233359;
+  --text-primary: #eef3fc;
+  --text-muted: #98acd1;
+}
+
+@theme inline {
+  --color-navy: #0b2a6b;
+  --color-navy-light: #16408f;
+  --color-brand-green: #4f9a1a;
+  --color-brand-lime: #7cb518;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-merriweather), Georgia, serif;
+}
+
+body {
+  background-color: var(--surface-bg);
+  color: var(--text-primary);
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-heading {
+  font-family: var(--font-merriweather), Georgia, serif;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Print Stylesheet untuk Modul 5.0 Cetak Rekapitulasi */
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+  .print-card {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  thead th {
+    background-color: #0b2a6b !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
