@@ -237,7 +237,7 @@ export default function DashboardPage() {
                 : "Pantauan Kehadiran & Jurnal Hari Ini"}
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Menampilkan guru dan staf aktif beserta ringkasan aktivitas hari ini.
+              Menampilkan guru aktif beserta ringkasan aktivitas hari ini.
             </p>
           </div>
           {!isPersonal && data && data.kpi.pending_izin > 0 && user.role === "admin" && (

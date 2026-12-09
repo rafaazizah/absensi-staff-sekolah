@@ -124,7 +124,7 @@ export default function LoginPage() {
               Sistem Informasi Absensi & Jurnal
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-blue-100/85">
-              Portal terpadu pencatatan kehadiran guru, staf, jurnal mengajar
+              Portal terpadu pencatatan kehadiran guru, jurnal mengajar
               harian, pengajuan izin/sakit, dan rekapitulasi resmi SMA Terbuka
               Smart Sukses School.
             </p>

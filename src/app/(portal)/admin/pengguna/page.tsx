@@ -325,7 +325,7 @@ export default function AdminPenggunaPage() {
         open={modalOpen}
         onClose={() => setModalOpen(false)}
         title={editing ? "Ubah Data Pengguna" : "Tambah Pengguna Baru"}
-        subtitle="Kelola profil guru, staf, admin, maupun kepala sekolah beserta jadwal tugas."
+        subtitle="Kelola profil guru, admin, maupun kepala sekolah beserta jadwal tugas."
         maxWidthClass="max-w-xl"
       >
         <form onSubmit={handleSave} className="space-y-4">
