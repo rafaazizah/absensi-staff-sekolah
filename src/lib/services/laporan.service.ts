@@ -8,7 +8,7 @@ import type {
   UserRole,
 } from "@/types/database";
 
-export interface StaffReportRow {
+export interface GuruReportRow {
   guru: Pick<
     PublicUser,
     "id" | "nip_nuptk" | "nama_lengkap" | "role" | "jabatan" | "mata_pelajaran"
@@ -42,7 +42,7 @@ export interface LaporanResult {
     rata_kehadiran: number;
     rata_kedisiplinan: number;
   };
-  rekap_pegawai: StaffReportRow[];
+  rekap_pegawai: GuruReportRow[];
   detail_presensi: PresensiRecord[];
   detail_jurnal: JurnalRecord[];
 }
@@ -132,7 +132,7 @@ export async function generateLaporanData(params: {
   if (presensiRes.error) throw new Error(presensiRes.error.message);
   if (jurnalRes.error) throw new Error(jurnalRes.error.message);
 
-  const users = (usersRes.data || []) as StaffReportRow["guru"][];
+  const users = (usersRes.data || []) as GuruReportRow["guru"][];
   const userIds = new Set(users.map((u) => u.id));
   const presensiList = ((presensiRes.data || []) as PresensiRecord[]).filter(
     (p) => userIds.has(p.guru_id)
@@ -142,7 +142,7 @@ export async function generateLaporanData(params: {
   );
 
   // Agregasi per pegawai
-  const rekapPegawai: StaffReportRow[] = users.map((u) => {
+  const rekapPegawai: GuruReportRow[] = users.map((u) => {
     const records = presensiList.filter((p) => p.guru_id === u.id);
     const jurnals = jurnalList.filter((j) => j.guru_id === u.id);
     const countStatus = (s: AttendanceStatus) =>
