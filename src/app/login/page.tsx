@@ -195,6 +195,7 @@ export default function LoginPage() {
                   id="identifier"
                   type="text"
                   required
+                  suppressHydrationWarning
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
                   placeholder="nama@smartsukses.sch.id atau 19880000"
@@ -216,6 +217,7 @@ export default function LoginPage() {
                   id="password"
                   type={showPw ? "text" : "password"}
                   required
+                  suppressHydrationWarning
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Masukkan password akun"
