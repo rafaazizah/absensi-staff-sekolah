@@ -126,7 +126,7 @@ export default function DashboardPage() {
         }
       />
 
-      {/* Personal Quick Status Banner for Guru / Staff */}
+      {/* Personal Quick Status Banner for Guru */}
       {isPersonal && data && (
         <Card className="border-l-4 border-l-[#4f9a1a] bg-gradient-to-r from-emerald-50/70 via-white to-white dark:from-emerald-950/30 dark:via-[#101b36] dark:to-[#101b36]">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">

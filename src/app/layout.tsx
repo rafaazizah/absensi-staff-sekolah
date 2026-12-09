@@ -19,7 +19,7 @@ const merriweather = Merriweather({
 export const metadata: Metadata = {
   title: "Sistem Absensi & Jurnal — SMA Terbuka Smart Sukses School",
   description:
-    "Sistem Informasi Pengelolaan Data Absensi Guru, Staff, Jurnal Mengajar, dan Rekapitulasi Kehadiran SMA Terbuka Smart Sukses School.",
+    "Sistem Informasi Pengelolaan Data Absensi Guru, Jurnal Mengajar, dan Rekapitulasi Kehadiran SMA Terbuka Smart Sukses School.",
 };
 
 export default function RootLayout({

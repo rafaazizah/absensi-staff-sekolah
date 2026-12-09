@@ -393,7 +393,6 @@ export default function AdminPenggunaPage() {
                 className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900/70"
               >
                 <option value="guru">Guru</option>
-                <option value="staff">Staff</option>
                 <option value="admin">Admin Sekolah</option>
                 <option value="kepala_sekolah">Kepala Sekolah</option>
               </select>

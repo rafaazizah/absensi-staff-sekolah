@@ -26,7 +26,7 @@ export function exportLaporanToPDF(report: LaporanResult) {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   doc.text(
-    `Laporan Rekapitulasi Kehadiran & Kedisiplinan Guru/Staff — ${report.label_periode}`,
+    `Laporan Rekapitulasi Kehadiran & Kedisiplinan Guru — ${report.label_periode}`,
     14,
     19
   );
