@@ -1,7 +1,7 @@
 # Sistem Informasi Pengelolaan Data Absensi & Jurnal
 **SMA Terbuka Smart Sukses School**
 
-Aplikasi web manajemen absensi **Guru, Staff, Admin Sekolah, dan Kepala Sekolah** yang dirancang berdasarkan [PRD.md](./PRD.md), dibangun dengan **Next.js (App Router + TypeScript + Tailwind CSS)**, database & storage **Supabase (PostgreSQL)**, dan siap di-deploy ke **Vercel**.
+Aplikasi web manajemen absensi **Guru, Admin Sekolah, dan Kepala Sekolah** yang dirancang berdasarkan [PRD.md](./PRD.md), dibangun dengan **Next.js (App Router + TypeScript + Tailwind CSS)**, database & storage **Supabase (PostgreSQL)**, dan siap di-deploy ke **Vercel**.
 
 ---
 
@@ -9,7 +9,7 @@ Aplikasi web manajemen absensi **Guru, Staff, Admin Sekolah, dan Kepala Sekolah*
 
 | Modul PRD | Deskripsi | Endpoint REST API |
 | :--- | :--- | :--- |
-| **1.0 Kelola Data Pengguna (`D1: users_guru`)** | Autentikasi JWT HTTP-only cookie, RBAC (`guru`, `staff`, `admin`, `kepala_sekolah`), CRUD guru & staf, jadwal mengajar JSON, aktif/nonaktif akun. | `/api/auth/login`, `/api/auth/logout`, `/api/auth/me`, `/api/users`, `/api/users/[id]` |
+| **1.0 Kelola Data Pengguna (`D1: users_guru`)** | Autentikasi JWT HTTP-only cookie, RBAC (`guru`, `admin`, `kepala_sekolah`), CRUD guru, jadwal mengajar JSON, aktif/nonaktif akun. | `/api/auth/login`, `/api/auth/logout`, `/api/auth/me`, `/api/users`, `/api/users/[id]` |
 | **2.1 Presensi Harian (`D2: presensi`)** | Check-in harian anti-duplikasi (`UNIQUE(guru_id, tanggal)`), deteksi terlambat otomatis (`> 12:30 WIB`), dan Absen Pulang yang memperbarui baris presensi hari yang sama. | `/api/presensi`, `/api/presensi/[id]/pulang` |
 | **2.2 Jurnal Mengajar / Aktivitas (`D3: jurnal_mengajar`)** | Pencatatan jurnal simultan saat presensi maupun terpisah di hari kerja, lengkap dengan kelas/unit, mapel/divisi, materi, dan catatan. | `/api/jurnal`, `/api/jurnal/[id]` |
 | **3.0 Validasi Izin / Sakit (`D4: pengajuan_izin`)** | Pengajuan izin/sakit dengan unggah lampiran PDF/gambar ke **Supabase Storage** (`lampiran-izin`), antrean verifikasi Admin, dan **sinkronisasi otomatis** ke `presensi` saat disetujui. | `/api/upload`, `/api/pengajuan`, `/api/pengajuan/[id]/validasi` |
@@ -24,7 +24,7 @@ Aplikasi web manajemen absensi **Guru, Staff, Admin Sekolah, dan Kepala Sekolah*
 1. Buka [Supabase Dashboard](https://supabase.com/dashboard) dan buat project baru (disarankan region **Singapore / ap-southeast-1** agar dekat dengan Vercel `sin1`).
 2. Buka menu **SQL Editor** → salin dan jalankan isi file `supabase/schema.sql`.
    - File ini membuat 5 tabel (`users_guru`, `presensi`, `jurnal_mengajar`, `pengajuan_izin`, `log_koreksi`), index, constraint anti-duplikasi, trigger immutable audit trail, RLS, serta storage bucket `lampiran-izin`.
-3. *(Opsional untuk data awal)* Jalankan isi file `supabase/seed.sql` di **SQL Editor** untuk mengisi 12 Guru, 2 Staff, 1 Admin, 1 Kepala Sekolah, serta contoh presensi, jurnal, dan pengajuan izin.
+3. *(Opsional untuk data awal)* Jalankan isi file `supabase/seed.sql` di **SQL Editor** untuk mengisi 12 Guru, 1 Admin, 1 Kepala Sekolah, serta contoh presensi, jurnal, dan pengajuan izin.
 
 ### 2. Konfigurasi Environment Variable
 Salin `.env.example` menjadi `.env.local`:
@@ -59,7 +59,6 @@ Buka http://localhost:3000 di browser.
 | **Admin Sekolah** | `admin@smartsukses.sch.id` | `admin123` |
 | **Kepala Sekolah** | `kepsek@smartsukses.sch.id` | `kepsek123` |
 | **Guru** | `ahmad.fauzi@smartsukses.sch.id` | `guru123` |
-| **Staff** | `budi.santoso@smartsukses.sch.id` | `staff123` |
 
 ---
 

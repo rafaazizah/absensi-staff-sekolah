@@ -6,7 +6,6 @@
 --   Admin Sekolah  : admin@smartsukses.sch.id      / admin123
 --   Kepala Sekolah : kepsek@smartsukses.sch.id     / kepsek123
 --   Guru (contoh)  : ahmad.fauzi@smartsukses.sch.id / guru123
---   Staff (contoh) : budi.santoso@smartsukses.sch.id / staff123
 -- ============================================================================
 
 INSERT INTO public.users_guru (nip_nuptk, nama_lengkap, email, password_hash, role, jabatan, mata_pelajaran, jadwal_mengajar, status_aktif)
@@ -14,10 +13,6 @@ VALUES
   -- Admin Sekolah & Kepala Sekolah
   ('198501010001', 'Admin Sekolah', 'admin@smartsukses.sch.id', '$2b$10$88B4R9obQ3cRaVmf2jX6DO58iQgboG0eVSSE1QHzTct0VffwLyqW6', 'admin', 'Administrator Sistem', NULL, '[]'::jsonb, TRUE),
   ('197805120001', 'Ibu Yenny Tundoong, M.Pd', 'kepsek@smartsukses.sch.id', '$2b$10$0efRpP4cBW0VHsa5W9aN1O6ptgH7ftVXrLkVV0ReX33pCvm8WIJfO', 'kepala_sekolah', 'Kepala Sekolah', NULL, '[]'::jsonb, TRUE),
-
-  -- Staff Sekolah
-  ('199103140001', 'Budi Santoso', 'budi.santoso@smartsukses.sch.id', '$2b$10$STN0R.8QP8JlFmgOveasJuVHYJm3OIu/KSYnT4b6lyaouj8Fw5PG.', 'staff', 'Staff Tata Usaha', 'Tata Usaha & Administrasi', '[{"hari":"Senin","jam":"12:00-16:30"},{"hari":"Selasa","jam":"12:00-16:30"},{"hari":"Rabu","jam":"12:00-16:30"},{"hari":"Kamis","jam":"12:00-16:30"}]'::jsonb, TRUE),
-  ('199408210002', 'Dewi Lestari', 'dewi.lestari@smartsukses.sch.id', '$2b$10$STN0R.8QP8JlFmgOveasJuVHYJm3OIu/KSYnT4b6lyaouj8Fw5PG.', 'staff', 'Staff Operator Dapodik', 'Operasional & Akademik', '[{"hari":"Senin","jam":"12:00-16:30"},{"hari":"Selasa","jam":"12:00-16:30"},{"hari":"Rabu","jam":"12:00-16:30"},{"hari":"Kamis","jam":"12:00-16:30"}]'::jsonb, TRUE),
 
   -- 12 Guru SMA Terbuka Smart Sukses School
   ('19880000', 'Ahmad Fauzi, S.Pd', 'ahmad.fauzi@smartsukses.sch.id', '$2b$10$YcVWpzy7NZGLYj9H4gOoQ.U/xtiVALvInWo6pJiO7vObGdyxlavyu', 'guru', 'Guru Mata Pelajaran', 'Matematika', '[{"hari":"Senin","jam":"12:30-14:30","kelas":"XI IPA 1"},{"hari":"Rabu","jam":"13:00-15:00","kelas":"XII IPA 1"}]'::jsonb, TRUE),
@@ -51,7 +46,7 @@ BEGIN
   FOR u IN
     SELECT id, nama_lengkap, role, COALESCE(mata_pelajaran, jabatan, 'Umum') AS mapel
     FROM public.users_guru
-    WHERE role IN ('guru', 'staff') AND status_aktif = TRUE
+    WHERE role = 'guru' AND status_aktif = TRUE
   LOOP
     FOR day_offset IN 1..7 LOOP
       d := CURRENT_DATE - day_offset;
@@ -98,10 +93,9 @@ BEGIN
             p_id,
             u.id,
             d,
-            CASE WHEN u.role = 'staff' THEN 'Unit Operasional' ELSE 'XI IPA 1' END,
+            'XI IPA 1',
             u.mapel,
-            CASE WHEN u.role = 'staff' THEN 'Pelayanan administrasi & rekap berkas harian ' || u.mapel
-                 ELSE 'Pembahasan materi ' || u.mapel || ' dan latihan evaluasi' END,
+            'Pembahasan materi ' || u.mapel || ' dan latihan evaluasi',
             'Kegiatan berjalan tertib dan kondusif'
           );
         END IF;
