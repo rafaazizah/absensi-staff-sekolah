@@ -46,9 +46,7 @@ export default function AdminKoreksiPage() {
       const { data } = await apiFetch<{ users: PublicUser[] }>(
         "/api/users?status=aktif"
       );
-      setUsers(
-        data.users.filter((u) => u.role === "guru" || u.role === "staff")
-      );
+      setUsers(data.users.filter((u) => u.role === "guru"));
     } catch {
       // Abaikan jika gagal
     }
@@ -198,7 +196,7 @@ export default function AdminKoreksiPage() {
               htmlFor="koreksiGuru"
               className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300"
             >
-              Filter Guru / Staff
+              Filter Guru
             </label>
             <select
               id="koreksiGuru"
@@ -206,7 +204,7 @@ export default function AdminKoreksiPage() {
               onChange={(e) => setGuruFilter(e.target.value)}
               className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900/70"
             >
-              <option value="">Semua Guru & Staff</option>
+              <option value="">Semua Guru</option>
               {users.map((u) => (
                 <option key={u.id} value={u.id}>
                   {u.nama_lengkap}

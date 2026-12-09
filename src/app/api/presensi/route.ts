@@ -73,7 +73,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const auth = await requireApiAuth(["guru", "staff", "admin"]);
+    const auth = await requireApiAuth(["guru", "admin"]);
     if (!auth.session) {
       return apiError(auth.errorMessage!, auth.errorStatus!);
     }

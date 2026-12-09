@@ -184,7 +184,7 @@ export default function AdminPenggunaPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Kelola Data Guru, Staff & Pengguna"
+        title="Kelola Data Guru & Pengguna"
         subtitle="Master data akun (D1: users_guru), peran akses, mata pelajaran/divisi, dan jadwal mengajar."
         actions={
           <button
@@ -217,7 +217,6 @@ export default function AdminPenggunaPage() {
           >
             <option value="all">Semua Peran</option>
             <option value="guru">Guru</option>
-            <option value="staff">Staff</option>
             <option value="admin">Admin Sekolah</option>
             <option value="kepala_sekolah">Kepala Sekolah</option>
           </select>
@@ -405,7 +404,7 @@ export default function AdminPenggunaPage() {
                 type="text"
                 value={jabatan}
                 onChange={(e) => setJabatan(e.target.value)}
-                placeholder="Guru Mapel / Staff TU"
+                placeholder="Guru Mata Pelajaran"
                 className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900/70"
               />
             </div>

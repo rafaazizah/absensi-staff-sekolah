@@ -23,8 +23,7 @@ export async function GET() {
     const monthStart = `${currentMonth}-01`;
     const monthEnd = `${currentMonth}-${String(lastDay).padStart(2, "0")}`;
 
-    const isPersonal =
-      auth.session.role === "guru" || auth.session.role === "staff";
+    const isPersonal = auth.session.role === "guru";
 
     const supabase = getSupabaseAdmin();
 
@@ -38,7 +37,7 @@ export async function GET() {
     if (isPersonal) {
       usersQuery = usersQuery.eq("id", auth.session.sub);
     } else {
-      usersQuery = usersQuery.in("role", ["guru", "staff"]);
+      usersQuery = usersQuery.eq("role", "guru");
     }
 
     // 2. Presensi bulan berjalan (mencakup hari ini juga)

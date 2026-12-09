@@ -1,4 +1,4 @@
-export type UserRole = "guru" | "staff" | "admin" | "kepala_sekolah";
+export type UserRole = "guru" | "admin" | "kepala_sekolah";
 
 export type AttendanceStatus =
   | "hadir"

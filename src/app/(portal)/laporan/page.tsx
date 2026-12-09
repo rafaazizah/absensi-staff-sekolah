@@ -54,11 +54,7 @@ export default function LaporanPage() {
 
   useEffect(() => {
     apiFetch<{ users: PublicUser[] }>("/api/users?status=aktif")
-      .then(({ data }) =>
-        setUsers(
-          data.users.filter((u) => u.role === "guru" || u.role === "staff")
-        )
-      )
+      .then(({ data }) => setUsers(data.users.filter((u) => u.role === "guru")))
       .catch(() => {});
   }, []);
 
@@ -218,9 +214,8 @@ export default function LaporanPage() {
               }}
               className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900/70"
             >
-              <option value="all">Semua Guru & Staff</option>
+              <option value="all">Semua Guru</option>
               <option value="guru">Hanya Guru</option>
-              <option value="staff">Hanya Staff</option>
             </select>
           </div>
 

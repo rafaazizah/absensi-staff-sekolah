@@ -2,7 +2,7 @@
 -- Sistem Informasi Pengelolaan Data Absensi
 -- SMA Terbuka Smart Sukses School
 -- Database Schema untuk Supabase (PostgreSQL)
--- Mengacu pada PRD.md (D1 - D5) + dukungan Guru, Staff, Admin, Kepala Sekolah
+-- Mengacu pada PRD.md (D1 - D5) + dukungan Guru, Admin, Kepala Sekolah
 -- ============================================================================
 
 -- Aktifkan ekstensi UUID & pgcrypto
@@ -12,7 +12,7 @@ CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 -- 1. ENUM TYPES
 -- ============================================================================
 DO $$ BEGIN
-  CREATE TYPE public.user_role AS ENUM ('guru', 'staff', 'admin', 'kepala_sekolah');
+  CREATE TYPE public.user_role AS ENUM ('guru', 'admin', 'kepala_sekolah');
 EXCEPTION WHEN duplicate_object THEN NULL;
 END $$;
 
@@ -44,7 +44,7 @@ $$ LANGUAGE plpgsql;
 
 -- ============================================================================
 -- 3. D1: TABEL PENGGUNA (users_guru)
--- Menyimpan Guru, Staff, Admin Sekolah, dan Kepala Sekolah
+-- Menyimpan Guru, Admin Sekolah, dan Kepala Sekolah
 -- ============================================================================
 CREATE TABLE IF NOT EXISTS public.users_guru (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

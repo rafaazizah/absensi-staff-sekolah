@@ -17,7 +17,6 @@ export const SESSION_DURATION_SECONDS = 60 * 60 * 24 * 7; // 7 hari
 
 export const ROLE_LABELS: Record<UserRole, string> = {
   guru: "Guru",
-  staff: "Staff",
   admin: "Admin Sekolah",
   kepala_sekolah: "Kepala Sekolah",
 };

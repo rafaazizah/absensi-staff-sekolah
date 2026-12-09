@@ -36,9 +36,7 @@ export default function AbsensiPage() {
   const [waktuPulang, setWaktuPulang] = useState("");
   const [keterangan, setKeterangan] = useState("");
   const [includeJurnal, setIncludeJurnal] = useState(true);
-  const [kelas, setKelas] = useState(
-    user.role === "staff" ? "Unit Operasional" : "XI IPA 1"
-  );
+  const [kelas, setKelas] = useState("XI IPA 1");
   const [mapel, setMapel] = useState(
     user.mata_pelajaran || user.jabatan || "Umum"
   );
@@ -338,9 +336,7 @@ export default function AbsensiPage() {
                 <BookOpenText className="h-5 w-5 text-[#0b2a6b] dark:text-blue-300" />
                 <div>
                   <h2 className="font-heading text-base font-bold text-[#0b2a6b] dark:text-white">
-                    {user.role === "staff"
-                      ? "Isi Log Aktivitas Hari Ini Sekaligus"
-                      : "Isi Jurnal Mengajar Sekaligus"}
+                    Isi Jurnal Mengajar Sekaligus
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     Opsional — Anda juga dapat menambahkan jurnal secara terpisah
@@ -367,7 +363,7 @@ export default function AbsensiPage() {
                       htmlFor="kelas"
                       className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300"
                     >
-                      {user.role === "staff" ? "Unit / Lokasi Tugas" : "Kelas"} *
+                      Kelas *
                     </label>
                     <input
                       id="kelas"
@@ -384,10 +380,7 @@ export default function AbsensiPage() {
                       htmlFor="mapel"
                       className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300"
                     >
-                      {user.role === "staff"
-                        ? "Divisi / Bidang"
-                        : "Mata Pelajaran"}{" "}
-                      *
+                      Mata Pelajaran *
                     </label>
                     <input
                       id="mapel"
@@ -405,9 +398,7 @@ export default function AbsensiPage() {
                     htmlFor="materi"
                     className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300"
                   >
-                    {user.role === "staff"
-                      ? "Deskripsi Aktivitas Harian *"
-                      : "Materi Pembelajaran / Kegiatan *"}
+                    Materi Pembelajaran / Kegiatan *
                   </label>
                   <textarea
                     id="materi"

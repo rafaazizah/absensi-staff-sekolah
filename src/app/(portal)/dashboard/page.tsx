@@ -62,7 +62,7 @@ export default function DashboardPage() {
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const isPersonal = user.role === "guru" || user.role === "staff";
+  const isPersonal = user.role === "guru";
 
   const loadData = useCallback(async () => {
     setLoading(true);

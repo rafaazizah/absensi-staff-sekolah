@@ -100,7 +100,6 @@ export function LeaveStatusBadge({ status }: { status: LeaveValidationStatus }) 
 export function RoleBadge({ role }: { role: UserRole }) {
   const map: Record<UserRole, BadgeVariant> = {
     guru: "navy",
-    staff: "info",
     admin: "success",
     kepala_sekolah: "warning",
   };

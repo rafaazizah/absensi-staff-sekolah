@@ -63,7 +63,7 @@ export async function generateLaporanData(params: {
     params.semester
   );
 
-  // 1. D1: Ambil pegawai aktif (guru & staff secara default)
+  // 1. D1: Ambil guru aktif
   let usersQuery = supabase
     .from("users_guru")
     .select("id, nip_nuptk, nama_lengkap, role, jabatan, mata_pelajaran")
@@ -75,7 +75,7 @@ export async function generateLaporanData(params: {
   } else if (params.roleFilter && params.roleFilter !== "all") {
     usersQuery = usersQuery.eq("role", params.roleFilter);
   } else {
-    usersQuery = usersQuery.in("role", ["guru", "staff"]);
+    usersQuery = usersQuery.eq("role", "guru");
   }
 
   // 2. D2: Ambil presensi dalam rentang tanggal

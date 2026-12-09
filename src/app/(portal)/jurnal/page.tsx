@@ -23,9 +23,7 @@ export default function JurnalPage() {
   const [submitting, setSubmitting] = useState(false);
 
   const [tanggal, setTanggal] = useState(getTodayWIB());
-  const [kelas, setKelas] = useState(
-    user.role === "staff" ? "Unit Operasional" : "XI IPA 1"
-  );
+  const [kelas, setKelas] = useState("XI IPA 1");
   const [mapel, setMapel] = useState(
     user.mata_pelajaran || user.jabatan || "Umum"
   );
@@ -59,7 +57,7 @@ export default function JurnalPage() {
   const openCreate = () => {
     setEditing(null);
     setTanggal(getTodayWIB());
-    setKelas(user.role === "staff" ? "Unit Operasional" : "XI IPA 1");
+    setKelas("XI IPA 1");
     setMapel(user.mata_pelajaran || user.jabatan || "Umum");
     setMateri("");
     setCatatan("");
@@ -133,11 +131,7 @@ export default function JurnalPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={
-          user.role === "staff"
-            ? "Log Aktivitas Harian"
-            : "Jurnal Mengajar Harian"
-        }
+        title="Jurnal Mengajar Harian"
         subtitle="Catat materi pembelajaran, kelas, atau progres pekerjaan harian Anda."
         actions={
           <button
@@ -184,12 +178,8 @@ export default function JurnalPage() {
               <thead>
                 <tr className="bg-[#0b2a6b] text-xs font-semibold text-white">
                   <th className="rounded-tl-lg px-3.5 py-3">Tanggal</th>
-                  <th className="px-3.5 py-3">
-                    {user.role === "staff" ? "Unit" : "Kelas"}
-                  </th>
-                  <th className="px-3.5 py-3">
-                    {user.role === "staff" ? "Divisi" : "Mapel"}
-                  </th>
+                  <th className="px-3.5 py-3">Kelas</th>
+                  <th className="px-3.5 py-3">Mapel</th>
                   <th className="px-3.5 py-3">Materi / Aktivitas</th>
                   <th className="px-3.5 py-3">Catatan</th>
                   <th className="rounded-tr-lg px-3.5 py-3 text-right">Aksi</th>
@@ -275,9 +265,7 @@ export default function JurnalPage() {
           )}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-semibold">
-                {user.role === "staff" ? "Unit / Lokasi" : "Kelas"} *
-              </label>
+              <label className="mb-1 block text-xs font-semibold">Kelas *</label>
               <input
                 type="text"
                 required
@@ -288,7 +276,7 @@ export default function JurnalPage() {
             </div>
             <div>
               <label className="mb-1 block text-xs font-semibold">
-                {user.role === "staff" ? "Divisi" : "Mata Pelajaran"} *
+                Mata Pelajaran *
               </label>
               <input
                 type="text"

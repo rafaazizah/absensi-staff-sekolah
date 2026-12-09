@@ -33,7 +33,7 @@ export const createUserSchema = z.object({
     .string()
     .min(6, "Password minimal 6 karakter.")
     .max(100),
-  role: z.enum(["guru", "staff", "admin", "kepala_sekolah"]),
+  role: z.enum(["guru", "admin", "kepala_sekolah"]),
   jabatan: z.string().trim().max(100).optional().nullable(),
   mata_pelajaran: z.string().trim().max(100).optional().nullable(),
   jadwal_mengajar: z.array(scheduleSlotSchema).optional().default([]),
@@ -50,7 +50,7 @@ export const updateUserSchema = z.object({
     .max(100)
     .optional()
     .or(z.literal("")),
-  role: z.enum(["guru", "staff", "admin", "kepala_sekolah"]).optional(),
+  role: z.enum(["guru", "admin", "kepala_sekolah"]).optional(),
   jabatan: z.string().trim().max(100).optional().nullable(),
   mata_pelajaran: z.string().trim().max(100).optional().nullable(),
   jadwal_mengajar: z.array(scheduleSlotSchema).optional(),

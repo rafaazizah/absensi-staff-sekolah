@@ -24,12 +24,7 @@ const DEMO_ACCOUNTS = [
     identifier: "ahmad.fauzi@smartsukses.sch.id",
     password: "guru123",
   },
-  {
-    label: "Staff",
-    desc: "Budi Santoso (Staff TU)",
-    identifier: "budi.santoso@smartsukses.sch.id",
-    password: "staff123",
-  },
+
   {
     label: "Admin",
     desc: "Admin Sekolah",
@@ -138,7 +133,7 @@ export default function LoginPage() {
           <div className="mt-8 space-y-3 border-t border-white/15 pt-5 text-xs text-blue-200/90">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-[#7cb518]" />
-              <span>Role-Based Access Control (Guru, Staff, Admin, Kepsek)</span>
+              <span>Role-Based Access Control (Guru, Admin, Kepsek)</span>
             </div>
             <div className="flex items-center gap-2">
               {dbHealth === "ok" ? (
